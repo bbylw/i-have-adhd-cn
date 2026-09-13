@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { NAV, SITE } from '../data/site';
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
+    <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-md">
+        <p class="font-mono text-[13px]">{SITE.name}</p>
+        <p class="mt-3 text-[15px] leading-relaxed text-ink-2">{SITE.tagline}</p>
+        <p class="mt-4 text-[13px] leading-relaxed text-ink-3">
+          本站为 {SITE.repoName} 的中文介绍站，内容译自仓库的 README 与
+          skills/i-have-adhd/SKILL.md。
+        </p>
+      </div>
+
+      <nav aria-label="页脚导航" class="grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:gap-8">
+        {
+          NAV.map((item) => (
+            <a
+              href={`#${item.id}`}
+              class="font-mono text-[12.5px] text-ink-2 transition-colors hover:text-ink"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a
+        href={SITE.repo}
+        target="_blank"
+        rel="noreferrer"
+        class="inline-flex items-center gap-2 self-start border border-line bg-signal px-4 py-2.5 font-mono text-[12.5px] text-on-signal transition-transform active:translate-y-[1px]"
+      >
+        <Icon name="star" size={15} />
+        在 GitHub 上点亮 Star
+      </a>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[12.5px] text-ink-3 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p class="font-mono">许可：{SITE.license}</p>
+      <p>
+        设计依据参考 J. Russell Ramsay 与 Anthony L. Rostain 合著的 <em
+          class="not-italic text-ink-2">The Adult ADHD Tool Kit</em>。
+      </p>
+    </div>
+  </div>
+</footer>

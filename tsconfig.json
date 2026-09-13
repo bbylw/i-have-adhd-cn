@@ -1,0 +1,13 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    // 必须在这里重复声明：解析 extends 时会先用本文件的 compilerOptions，
+    // 若缺这两项会退回 node10 解析规则（不读 package.json 的 exports 映射），
+    // 导致找不到 astro/tsconfigs/strict。
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true
+  },
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"]
+}

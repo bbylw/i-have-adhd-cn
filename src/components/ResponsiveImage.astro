@@ -1,0 +1,47 @@
+---
+/**
+ * 图片组件：只消费 scripts/optimize-images.mjs 产出的变体，
+ * 不直接引用 assets/ 里的源图。
+ */
+interface Props {
+  name: string;
+  widths: number[];
+  alt: string;
+  width: number;
+  height: number;
+  sizes: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  name,
+  widths,
+  alt,
+  width,
+  height,
+  sizes,
+  class: className = '',
+  loading = 'lazy',
+} = Astro.props;
+
+const srcset = (ext: string): string =>
+  widths.map((w) => `/images/optimized/${name}-${w}.${ext} ${w}w`).join(', ');
+
+const fallback = `/images/optimized/${name}-${widths[widths.length - 1]}.jpg`;
+---
+
+<picture class="block h-full w-full">
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <img
+    src={fallback}
+    srcset={srcset('jpg')}
+    sizes={sizes}
+    width={width}
+    height={height}
+    alt={alt}
+    loading={loading}
+    decoding="async"
+    class={className}
+  />
+</picture>

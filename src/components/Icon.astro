@@ -1,0 +1,50 @@
+---
+/**
+ * 图标组件：构建期内联 Phosphor Icons 的字形数据（@iconify-json/ph，MIT）。
+ * 路径数据全部来自官方图标集，本文件不手绘任何路径。
+ */
+import iconSet from '@iconify-json/ph/icons.json';
+
+interface Props {
+  name: string;
+  size?: number | string;
+  class?: string;
+}
+
+interface Glyph {
+  body: string;
+  width?: number;
+  height?: number;
+}
+
+const { name, size = 16, class: className = '' } = Astro.props;
+
+const set = iconSet as {
+  icons: Record<string, Glyph>;
+  aliases?: Record<string, { parent: string }>;
+  width?: number;
+  height?: number;
+};
+
+const alias = set.aliases?.[name];
+const glyph: Glyph | undefined = set.icons[name] ?? (alias ? set.icons[alias.parent] : undefined);
+
+if (!glyph) {
+  throw new Error(`图标集中没有 "ph:${name}"，请检查图标名。`);
+}
+
+const w = glyph.width ?? set.width ?? 256;
+const h = glyph.height ?? set.height ?? 256;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${w} ${h}`}
+  width={size}
+  height={size}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+  set:html={glyph.body}
+/>

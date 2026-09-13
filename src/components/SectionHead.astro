@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<div class="max-w-3xl">
+  <h2
+    class="text-[1.7rem] leading-[1.14] tracking-[-0.022em] text-balance sm:text-[2.15rem] lg:text-4xl"
+  >
+    {title}
+  </h2>
+  {
+    lead && (
+      <p class="mt-4 max-w-[62ch] text-[15px] leading-[1.75] text-ink-2 sm:text-base">
+        {lead}
+      </p>
+    )
+  }
+</div>

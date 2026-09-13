@@ -1,0 +1,14 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.astro/
+
+# 本地校验/截图临时目录
+.shots/
+.tmp-shots/
+.img-tmp/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log

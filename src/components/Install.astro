@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { INSTALL_DOC, INSTALL_MORE, INSTALL_TARGETS } from '../data/install';
+---
+
+<section id="install" class="border-b border-line bg-paper-2">
+  <div class="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+    <SectionHead
+      title="安装"
+      lead="挑一个你正在用的环境，复制命令执行一次。装好后用 /i-have-adhd 调用，说一句 stop adhd mode 关闭。"
+    />
+
+    <div data-tabs class="mt-12">
+      <div role="tablist" aria-label="运行环境" class="flex flex-wrap gap-2">
+        {
+          INSTALL_TARGETS.map((target, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`env-tab-${target.id}`}
+              data-tab={target.id}
+              aria-controls={`env-panel-${target.id}`}
+              aria-selected={index === 0}
+              class="border border-line px-3.5 py-2 font-mono text-[12.5px] text-ink-2 transition-colors hover:border-line-2 hover:text-ink aria-selected:border-signal aria-selected:bg-signal aria-selected:text-on-signal"
+            >
+              {target.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-6">
+        {
+          INSTALL_TARGETS.map((target, index) => (
+            <div
+              role="tabpanel"
+              id={`env-panel-${target.id}`}
+              data-tab-panel={target.id}
+              aria-labelledby={`env-tab-${target.id}`}
+              tabindex="0"
+              hidden={index !== 0}
+              class="border border-line bg-paper"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-[12.5px]">{target.label}</span>
+                  <span class="font-mono text-[11px] text-ink-3">{target.meta}</span>
+                </div>
+                <button
+                  type="button"
+                  data-copy={`#env-cmd-${target.id}`}
+                  class="inline-flex items-center gap-2 border border-line px-2.5 py-1.5 font-mono text-[11.5px] text-ink-2 transition-colors hover:border-line-2 hover:text-ink"
+                >
+                  <Icon name="copy" size={13} />
+                  <span data-copy-label>复制</span>
+                </button>
+              </div>
+
+              <div
+                id={`env-cmd-${target.id}`}
+                class="overflow-x-auto px-4 py-5 sm:px-5"
+                data-copy-text={target.lines.join('\n')}
+              >
+                <div class="font-mono text-[12.5px] leading-[1.95]">
+                  {
+                    target.lines.map((line) => (
+                      <div class="whitespace-pre">
+                        <span class="select-none text-ink-3">$ </span>
+                        {line}
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="border-t border-line px-4 py-4 sm:px-5">
+                <p class="max-w-[70ch] text-[13.5px] leading-[1.75] text-ink-2">{target.note}</p>
+                <p class="mt-3 font-mono text-[12px] text-ink-2">
+                  调用：<span class="text-signal">{target.invoke}</span>
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-4 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p class="max-w-[72ch] text-[13.5px] leading-[1.75] text-ink-3">{INSTALL_MORE}</p>
+      <a
+        href={INSTALL_DOC}
+        target="_blank"
+        rel="noreferrer"
+        class="inline-flex shrink-0 items-center gap-2 font-mono text-[12.5px] text-ink transition-colors hover:text-signal"
+      >
+        完整安装说明
+        <Icon name="arrow-up-right" size={13} />
+      </a>
+    </div>
+  </div>
+</section>

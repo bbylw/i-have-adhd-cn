@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* Tailwind v4 暗色变体：跟随 <html class="dark">，而不是媒体查询 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Space Grotesk Variable", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
+    "PingFang SC", "Microsoft YaHei", monospace;
+
+  /* 语义色：全部指向会在 .dark 下翻转的 CSS 变量 */
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-on-signal: var(--on-signal);
+
+  /* 形状锁：全站直角，仅头像/状态点允许全圆 */
+  --radius-none: 0px;
+  --radius-hair: 2px;
+}
+
+:root {
+  color-scheme: light;
+
+  --paper: oklch(0.978 0.003 250);
+  --paper-2: oklch(0.955 0.004 250);
+  --paper-3: oklch(0.925 0.005 250);
+
+  --ink: oklch(0.205 0.012 258);
+  --ink-2: oklch(0.452 0.011 258);
+  --ink-3: oklch(0.612 0.009 258);
+
+  --line: oklch(0.885 0.006 258);
+  --line-2: oklch(0.795 0.008 258);
+
+  --signal: oklch(0.545 0.152 46);
+  --signal-soft: oklch(0.935 0.032 55);
+  --on-signal: oklch(0.99 0.005 60);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: oklch(0.168 0.008 258);
+  --paper-2: oklch(0.212 0.009 258);
+  --paper-3: oklch(0.258 0.010 258);
+
+  --ink: oklch(0.945 0.004 250);
+  --ink-2: oklch(0.735 0.008 258);
+  --ink-3: oklch(0.575 0.008 258);
+
+  --line: oklch(0.305 0.009 258);
+  --line-2: oklch(0.388 0.010 258);
+
+  --signal: oklch(0.762 0.148 57);
+  --signal-soft: oklch(0.305 0.052 50);
+  --on-signal: oklch(0.185 0.026 50);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* 顶栏高度，锚点跳转时留出空间 */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--signal);
+    color: var(--on-signal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 入场揭示：仅在 JS 可用时生效，避免脚本失败导致内容不可见 */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 跳转链接 */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8125rem;
+  transition: top 0.18s ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* 没有 JS 时所有面板都可见，这里只保证 hidden 一定生效 */
+[hidden] {
+  display: none !important;
+}
+
+/* 复制按钮的短暂反馈 */
+[data-copy].is-done {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+/* 数字统一等宽对齐 */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 行内代码：只做一行内的路径/命令强调，不改变行高 */
+.k {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background-color: var(--paper-3);
+  padding: 0.08em 0.34em;
+  white-space: nowrap;
+}

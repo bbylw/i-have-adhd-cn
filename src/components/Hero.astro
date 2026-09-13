@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import { AFTER_NEXT, AFTER_STEPS, COMPARE_METRICS } from '../data/compare';
+---
+
+<section id="top" class="border-b border-line">
+  <div
+    class="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 pt-14 pb-16 sm:px-8 sm:pt-20 lg:grid-cols-12 lg:gap-16 lg:px-12 lg:pt-24 lg:pb-24"
+  >
+    <div class="lg:col-span-6 lg:self-center">
+      <p class="font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">AI 输出风格技能</p>
+
+      <h1
+        class="mt-5 text-[2.05rem] leading-[1.09] tracking-[-0.032em] sm:text-[2.9rem] lg:text-[3.4rem]"
+      >
+        让编程助手<br />先说下一步。
+      </h1>
+
+      <p class="mt-6 max-w-[44ch] text-[15px] leading-[1.78] text-ink-2 sm:text-base">
+        一个输出风格技能：行动优先、多步骤编号、每轮重述进度，不写开场白与结束语。
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="#install"
+          class="inline-flex items-center gap-2 bg-signal px-5 py-3 text-[14px] text-on-signal transition-transform active:translate-y-[1px]"
+        >
+          安装
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a
+          href="#before-after"
+          class="inline-flex items-center gap-2 border border-line px-5 py-3 text-[14px] text-ink transition-colors hover:border-line-2 hover:bg-paper-2"
+        >
+          看输出对比
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 lg:self-center">
+      <figure class="border border-line bg-paper-2">
+        <figcaption
+          class="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5 sm:px-5"
+        >
+          <span class="font-mono text-[11px] text-ink-3">开启技能后的回复</span>
+          <span class="font-mono text-[11px] text-ink-3 tnum">约 {COMPARE_METRICS.after} 字</span>
+        </figcaption>
+
+        <div class="px-4 py-5 sm:px-5 sm:py-6">
+          <p class="text-[14.5px] leading-[1.75]">
+            运行 <span class="k">npm install jsonwebtoken@latest</span>，然后<span
+              class="whitespace-nowrap">编辑 <span class="k">src/auth.ts:42</span>。</span
+            >
+          </p>
+
+          <ol class="mt-5 space-y-2.5 border-t border-line pt-5">
+            {
+              AFTER_STEPS.map((step, index) => (
+                <li class="grid grid-cols-[1.4rem_1fr] items-baseline gap-x-2 text-[14px] leading-[1.7]">
+                  <span class="font-mono text-[12px] text-signal tnum">{index + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          <p class="mt-5 border-t border-line pt-5 text-[14px] leading-[1.7] text-ink-2">
+            {AFTER_NEXT}
+          </p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

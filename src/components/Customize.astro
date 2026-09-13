@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import SectionHead from './SectionHead.astro';
+import { SITE } from '../data/site';
+
+const CMD_LINES: { kind: 'note' | 'cmd'; text: string }[] = [
+  { kind: 'note', text: '# 先移除上游副本' },
+  { kind: 'cmd', text: 'claude plugin uninstall i-have-adhd' },
+  { kind: 'cmd', text: 'claude plugin marketplace remove i-have-adhd' },
+  { kind: 'note', text: '# fork 与上游重名，需要重新添加你的副本' },
+  { kind: 'cmd', text: 'claude plugin marketplace add <your-username>/i-have-adhd' },
+  { kind: 'cmd', text: 'claude plugin install i-have-adhd@i-have-adhd' },
+];
+
+const COPY_TEXT = CMD_LINES.filter((line) => line.kind === 'cmd')
+  .map((line) => line.text)
+  .join('\n');
+
+const STEPS = [
+  'Fork 仓库，拿到自己的副本',
+  '编辑 skills/i-have-adhd/SKILL.md',
+  '执行下面的命令，换掉上游',
+  '重启后再次调用 /i-have-adhd',
+];
+---
+
+<section id="customize" class="border-b border-line">
+  <div class="mx-auto max-w-[1400px] px-5 pt-14 pb-20 sm:px-8 sm:pt-16 sm:pb-24 lg:px-12 lg:pt-20 lg:pb-28">
+    <div class="aspect-[16/6] border border-line bg-paper-2">
+      <ResponsiveImage
+        name="signal-band"
+        widths={[760, 1312]}
+        width={1312}
+        height={736}
+        sizes="(min-width: 1024px) 1300px, 92vw"
+        alt="灰色墨痕之中唯一一笔暖色，横贯纸面"
+        class="h-full w-full object-cover"
+      />
+    </div>
+
+    <div class="mt-14 max-w-3xl sm:mt-16">
+      <SectionHead
+        title="改成你自己的规则。"
+        lead="整个技能就是一个 SKILL.md 文件，没有任何运行时依赖。改措辞比写代码容易。"
+      />
+      <p class="mt-5 max-w-[62ch] text-[13.5px] leading-[1.78] text-ink-3">
+        如果只是想调整语气，直接改 SKILL.md 里的措辞就够了。规则的数量、顺序和例外条款，都可以按你的工作习惯重写。
+      </p>
+    </div>
+
+    <div class="mt-12 border-t border-line pt-10">
+      <ol class="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          STEPS.map((step, index) => (
+            <li
+              class="reveal grid grid-cols-[1.6rem_1fr] items-baseline gap-x-2.5"
+              style={`--reveal-delay: ${index * 70}ms`}
+            >
+              <span class="font-mono text-[12px] text-signal tnum">{index + 1}</span>
+              <span class="text-[14.5px] leading-[1.72]">{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="reveal mt-10 border border-line bg-paper-2">
+      <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+        <span class="font-mono text-[11.5px] text-ink-3">Claude Code</span>
+        <button
+          type="button"
+          data-copy="#customize-cmd"
+          class="inline-flex items-center gap-2 border border-line px-2.5 py-1.5 font-mono text-[11.5px] text-ink-2 transition-colors hover:border-line-2 hover:text-ink"
+        >
+          <Icon name="copy" size={13} />
+          <span data-copy-label>复制</span>
+        </button>
+      </div>
+      <div id="customize-cmd" class="overflow-x-auto px-4 py-5" data-copy-text={COPY_TEXT}>
+        <div class="font-mono text-[12.5px] leading-[1.95]">
+          {CMD_LINES.map((line) => (
+            <div class={line.kind === 'note' ? 'text-ink-3' : 'text-ink'}>{line.text}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-5 font-mono text-[12px] leading-[1.75] text-ink-3">
+      原文仓库：<a
+        href={SITE.repo}
+        target="_blank"
+        rel="noreferrer"
+        class="text-ink-2 underline decoration-line-2 underline-offset-4 transition-colors hover:text-signal"
+        >{SITE.repoName}</a
+      >
+    </p>
+  </div>
+</section>

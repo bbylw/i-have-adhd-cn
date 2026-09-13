@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Customize from '../components/Customize.astro';
+import Hero from '../components/Hero.astro';
+import Install from '../components/Install.astro';
+import Rules from '../components/Rules.astro';
+import Why from '../components/Why.astro';
+import { SITE } from '../data/site';
+---
+
+<Base title={`${SITE.name} 中文站：让编程助手先说下一步`}>
+  <Hero />
+  <BeforeAfter />
+  <Rules />
+  <Why />
+  <Install />
+  <Customize />
+</Base>
+
+<script>
+  import '../scripts/tabs';
+  import '../scripts/copy';
+</script>

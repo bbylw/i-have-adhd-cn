@@ -1,0 +1,60 @@
+---
+import SectionHead from './SectionHead.astro';
+import { AFTER_LEAD, AFTER_NEXT, AFTER_STEPS, BEFORE_TEXT, COMPARE_METRICS } from '../data/compare';
+
+const { before, after, beforeSteps, afterSteps } = COMPARE_METRICS;
+---
+
+<section id="before-after" class="border-b border-line">
+  <div class="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+    <SectionHead
+      title="同一个问题，两种回答。"
+      lead="下面两段回答针对的是同一个鉴权问题，信息量一样。区别是能不能直接动手。"
+    />
+
+    <div class="mt-12 grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-2">
+      <div class="reveal bg-paper-2 p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="font-mono text-[12px] text-ink-3">之前</h3>
+          <p class="font-mono text-[11.5px] text-ink-3 tnum">{before} 字 · {beforeSteps} 个步骤</p>
+        </div>
+        <p class="mt-5 text-[14.5px] leading-[1.85] text-ink-3 selection:text-ink">
+          {BEFORE_TEXT}
+        </p>
+      </div>
+
+      <div class="reveal bg-paper p-6 sm:p-8" style="--reveal-delay: 90ms">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="font-mono text-[12px] text-signal">之后</h3>
+          <p class="font-mono text-[11.5px] text-ink-3 tnum">{after} 字 · {afterSteps} 个步骤</p>
+        </div>
+
+        <p class="mt-5 text-[14.5px] leading-[1.85]">
+          运行 <span class="k">npm install jsonwebtoken@latest</span>，然后<span
+            class="whitespace-nowrap">编辑 <span class="k">src/auth.ts:42</span>。</span
+          >
+        </p>
+
+        <ol class="mt-5 space-y-3">
+          {
+            AFTER_STEPS.map((step, index) => (
+              <li class="grid grid-cols-[1.5rem_1fr] items-baseline gap-x-2 text-[14.5px] leading-[1.75]">
+                <span class="font-mono text-[12px] text-signal tnum">{index + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <p class="mt-6 border-t border-line pt-5 text-[14px] leading-[1.75] text-ink-2">
+          {AFTER_NEXT}
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-6 max-w-[70ch] text-[13.5px] leading-[1.75] text-ink-3">
+      左栏那段话并不算错，只是把结论藏在了中段。右栏把命令、文件位置和验证方式放到了读者第一眼能看到的地方，字数少了约
+      {Math.round((1 - after / before) * 100)}%，“下一步做什么”变成了明确的一句。
+    </p>
+  </div>
+</section>
