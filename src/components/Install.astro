@@ -22,6 +22,7 @@ import { INSTALL_DOC, INSTALL_MORE, INSTALL_TARGETS } from '../data/install';
               data-tab={target.id}
               aria-controls={`env-panel-${target.id}`}
               aria-selected={index === 0}
+              tabindex={index === 0 ? 0 : -1}
               class="border border-line px-3.5 py-2 font-mono text-[12.5px] text-ink-2 transition-colors hover:border-line-2 hover:text-ink aria-selected:border-signal aria-selected:bg-signal aria-selected:text-on-signal"
             >
               {target.label}

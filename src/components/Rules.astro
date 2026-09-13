@@ -27,6 +27,7 @@ import { RULES } from '../data/rules';
               data-tab={rule.n}
               aria-controls={`rule-panel-${rule.n}`}
               aria-selected={index === 0}
+              tabindex={index === 0 ? 0 : -1}
               class="flex items-baseline gap-3 bg-paper px-3 py-3 text-left transition-colors hover:bg-paper-2 aria-selected:bg-paper-2 lg:w-full lg:border-b lg:border-l-2 lg:border-line lg:border-l-transparent lg:px-2 lg:py-3.5 lg:aria-selected:border-l-signal"
             >
               <span class="font-mono text-[11px] text-ink-3 tnum">{rule.n}</span>
