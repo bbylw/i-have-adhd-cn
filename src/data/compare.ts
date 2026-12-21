@@ -5,7 +5,7 @@
 export const BEFORE_TEXT =
   '问得好！让我想一想。你的身份验证流程包含几个环节：中间件、令牌验证和 Cookie 处理。查看 src/auth.ts 后，verifyToken 函数（大约第 42-58 行）似乎使用了旧版 jsonwebtoken API。一种做法是升级这个包并重写该函数。完成修改后，你需要运行身份验证测试，确认没有破坏任何功能。顺便一提，你可能还想整体检查一下依赖版本。希望这能帮到你！如果你想进一步研究，请告诉我。';
 
-export const AFTER_LEAD = '运行 npm install jsonwebtoken@latest，然后编辑 src/auth.ts:42。';
+export const AFTER_LEAD = '编辑 src/auth.ts:42，更新令牌验证逻辑。';
 
 export const AFTER_STEPS = [
   '打开 src/auth.ts',
