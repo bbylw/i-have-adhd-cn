@@ -1,6 +1,6 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { AFTER_LEAD, AFTER_NEXT, AFTER_STEPS, BEFORE_TEXT, COMPARE_METRICS } from '../data/compare';
+import { AFTER_NEXT, AFTER_STEPS, BEFORE_TEXT, COMPARE_METRICS } from '../data/compare';
 
 const { before, after, beforeSteps, afterSteps } = COMPARE_METRICS;
 ---
@@ -30,9 +30,7 @@ const { before, after, beforeSteps, afterSteps } = COMPARE_METRICS;
         </div>
 
         <p class="mt-5 text-[14.5px] leading-[1.85]">
-          运行 <span class="k">npm install jsonwebtoken@latest</span>，然后<span
-            class="whitespace-nowrap">编辑 <span class="k">src/auth.ts:42</span>。</span
-          >
+          编辑 <span class="k">src/auth.ts:42</span>，更新令牌验证逻辑。
         </p>
 
         <ol class="mt-5 space-y-3">

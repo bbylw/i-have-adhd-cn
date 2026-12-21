@@ -17,7 +17,7 @@ export const RULES: Rule[] = [
       '第一行就是读者能动手的事：命令、路径或代码片段优先，上下文和说明放后面，甚至不写。',
     example: {
       bad: '我们先来分析一下。你的鉴权流程涉及好几个部分……',
-      good: '运行 npm install jsonwebtoken，然后编辑 src/auth.ts:42。',
+      good: '编辑 src/auth.ts:42，更新令牌验证逻辑。',
     },
   },
   {
